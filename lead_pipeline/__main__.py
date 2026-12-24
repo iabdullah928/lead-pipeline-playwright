@@ -3,6 +3,7 @@
     python -m lead_pipeline demo-server
     python -m lead_pipeline run --source demo --city austin,dallas --industry dentist,plumber,hvac,accountant
     python -m lead_pipeline cost
+    python -m lead_pipeline ui                 # results explorer on http://localhost:8600
 """
 
 from __future__ import annotations
@@ -31,6 +32,10 @@ def main() -> None:
     c = sub.add_parser("cost", help="print the cost table using the last run's measurements")
     c.add_argument("--summary", default="output/run_summary.json")
 
+    u = sub.add_parser("ui", help="open the results explorer (funnel, leads with sources, failures, cost)")
+    u.add_argument("--db", default="data/leads.sqlite")
+    u.add_argument("--port", type=int, default=8600)
+
     d = sub.add_parser("demo-server", help="start the bundled demo directory on :8099")
     d.add_argument("--port", type=int, default=8099)
 
@@ -46,6 +51,10 @@ def main() -> None:
         p = Path(args.summary)
         measured = json.loads(p.read_text()) if p.exists() else {}
         print(cost_table_md(measured))
+    elif args.cmd == "ui":
+        from .ui import main as ui_main
+
+        ui_main(args.db, args.port)
     elif args.cmd == "demo-server":
         import sys
 

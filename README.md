@@ -1,11 +1,13 @@
 # Lead Pipeline with Playwright
 
-Collect businesses from a directory by **city + industry**, clean the data, remove duplicates, find and verify contact emails on each business's website, and export to SQLite/CSV. Every field records the URL it came from and when. Each run produces a metrics report and a cost estimate for 1K, 50K and 250K records.
+Collect businesses from a directory by **city + industry**, clean the data, remove duplicates, find and verify contact emails on each business's website, and export to SQLite/CSV. Every field records the URL it came from and when. Each run produces a metrics report, a cost estimate for 1K, 50K and 250K records, and a **results explorer** in the browser.
 
 > Own demo project built by Muhammad Abdullah. Not client work.
 
 ## Demo
 ▶️ **Loom:** _add link after recording_
+
+![Results explorer](docs/explorer.png)
 
 ![Pipeline](docs/pipeline.png)
 
@@ -18,6 +20,7 @@ Collect businesses from a directory by **city + industry**, clean the data, remo
 | **Find emails** | plain HTTP first (homepage + contact/about pages), handles `mailto:`, `name [at] domain [dot] com` and `&#64;` encodings, filters junk (`noreply@`, `logo@2x.png`, example.com); falls back to a real browser **only** for JavaScript-rendered pages |
 | **Verify** | syntax + **MX record** check (cached per domain); hook for a paid mailbox verifier for <1% bounce |
 | **Store** | SQLite upsert (re-runs update, never duplicate) + `leads.csv`; **source URL + timestamp for every field**; `failures.csv` with recovered / not recovered |
+| **Explorer** | `python -m lead_pipeline ui`: the funnel from listing to usable lead with the reason for every drop-off; all leads with search and filters; each lead's fields **grouped by the page they were read from**, with the raw value they were cleaned from; failures linked to their leads; a **cost calculator** you can change live. Download the CSV from the same page. Standard library only. |
 | **Report** | `run_report.md`: collected, duplicates removed, email found %, MX-valid %, retries, failures, runtime, and a **cost table** built from the run's own measurements |
 
 ## Results on the bundled demo directory
@@ -60,8 +63,9 @@ python -m lead_pipeline demo-server
 python -m lead_pipeline run --source demo --city austin,dallas --industry dentist,plumber,hvac,accountant --max 200
 # -> output/leads.csv, output/failures.csv, output/run_report.md, data/leads.sqlite
 
+python -m lead_pipeline ui                             # results explorer on http://localhost:8600
 python -m lead_pipeline cost                           # cost table from the last run
-pytest                                                 # 26 tests, including a real-browser end-to-end run scored against the known answers
+pytest                                                 # 29 tests, including a real-browser end-to-end run scored against the known answers
 ```
 
 ### Point it at a real directory
@@ -80,6 +84,8 @@ lead_pipeline/verify.py     MX verification (+ paid verifier hook)
 lead_pipeline/store.py      SQLite upsert + CSV
 lead_pipeline/cost.py       cost model
 lead_pipeline/pipeline.py   orchestration + report
+lead_pipeline/ui.py         results explorer server (standard library) + JSON API
+lead_pipeline/static/       explorer page and self-hosted font
 demo_site/                  synthetic directory + business websites for demos and tests
 sources.toml                per-directory selectors and settings
 ```
