@@ -448,21 +448,33 @@ function estimate(n, m, a) {
 }
 
 function costPanel() {
-  const m = S.run.summary, base = S.run.cost.assumptions, c = S.cost;
-  const a = { ...base, proxy_usd_per_gb: c.proxy, parallel_workers: Math.max(1, c.workers), verifier_usd_per_1k: c.verifier, server_usd_per_hour: c.server };
-  const e = estimate(Math.max(1, c.records), m, a);
-  const parts = [["Proxy", e.proxy, "#16213B"], ["Server", e.server, "#5B6E96"], ["Email verifier", e.verify, "#FFD84D"]];
+  const c = S.cost;
   const num = (id, label, val, step, hint) => `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="number" min="0" step="${step}" value="${val}">${hint ? `<span class="hint">${hint}</span>` : ""}</div>`;
   document.getElementById("panel").innerHTML = `<div class="cost">
     <div class="card"><h2>Your job</h2><p class="sub">Change anything; the estimate updates as you type</p>
       <div class="field"><label for="records">Leads to collect</label><input id="records" type="number" min="1" step="1000" value="${c.records}">
-        <div class="presets">${[1000, 50000, 250000].map((n) => `<button data-n="${n}" aria-pressed="${c.records === n}">${n >= 1000 ? n / 1000 + "K" : n}</button>`).join("")}</div></div>
+        <div class="presets">${[1000, 50000, 250000].map((n) => `<button data-n="${n}" aria-pressed="${c.records === n}">${n / 1000}K</button>`).join("")}</div></div>
       ${num("proxy", "Proxy price per GB ($)", c.proxy, "0.5", "Residential proxies run $2–8/GB. Use 0 if the site doesn't need one.")}
       ${num("workers", "Parallel workers", c.workers, "1", "More workers finish sooner; the server cost per hour stays the same.")}
       ${num("server", "Server per hour ($)", c.server, "0.01", "A small 2-vCPU VPS")}
       ${num("verifier", "Mailbox verifier per 1K emails ($)", c.verifier, "0.5", "0 = free MX check only. Paid verifiers are about $2–4 per 1K.")}
     </div>
-    <div>
+    <div id="cost-out"></div></div>`;
+  // only the results re-render while typing, so the field being edited keeps its cursor
+  const bind = (id, key) => { const el = document.getElementById(id); el.oninput = () => { const v = parseFloat(el.value); if (!isNaN(v)) { S.cost[key] = v; costOut(); } }; };
+  bind("records", "records"); bind("proxy", "proxy"); bind("workers", "workers"); bind("server", "server"); bind("verifier", "verifier");
+  document.querySelectorAll("[data-n]").forEach((b) => b.onclick = () => {
+    S.cost.records = +b.dataset.n; document.getElementById("records").value = b.dataset.n; costOut();
+  });
+  costOut();
+}
+function costOut() {
+  const m = S.run.summary, base = S.run.cost.assumptions, c = S.cost;
+  document.querySelectorAll("[data-n]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.n === c.records)));
+  const a = { ...base, proxy_usd_per_gb: c.proxy, parallel_workers: Math.max(1, c.workers), verifier_usd_per_1k: c.verifier, server_usd_per_hour: c.server };
+  const e = estimate(Math.max(1, c.records), m, a);
+  const parts = [["Proxy", e.proxy, "#16213B"], ["Server", e.server, "#5B6E96"], ["Email verifier", e.verify, "#FFD84D"]];
+  document.getElementById("cost-out").innerHTML = `
       <div class="card" style="margin-bottom:18px"><h2>Estimated cost</h2><p class="sub">${fmt(c.records)} leads, using what this run measured</p>
         <div class="total"><span class="big">${money(e.total)}</span><span class="per">${money(e.per1k)} per 1,000 leads</span></div>
         <div class="muted">${e.gb.toFixed(1)} GB of traffic · about ${e.hours < 1 ? Math.max(1, Math.round(e.hours * 60)) + " minutes" : e.hours.toFixed(1) + " hours"} with ${a.parallel_workers} workers</div>
@@ -477,16 +489,7 @@ function costPanel() {
       </div>
       <div class="card tablecard"><table class="scale"><thead><tr><th>Leads</th><th>Traffic</th><th>Time</th><th>Proxy</th><th>Server</th><th>Verifier</th><th>Total</th><th>Per 1K</th></tr></thead><tbody>
         ${[1000, 50000, 250000].map((n) => { const r = estimate(n, m, a); return `<tr><td>${fmt(n)}</td><td>${r.gb.toFixed(1)} GB</td><td>${r.hours.toFixed(1)} h</td><td>${money(r.proxy)}</td><td>${money(r.server)}</td><td>${money(r.verify)}</td><td><b>${money(r.total)}</b></td><td>${money(r.per1k)}</td></tr>`; }).join("")}
-      </tbody></table></div>
-    </div></div>`;
-  const bind = (id, key) => { const el = document.getElementById(id); el.oninput = () => { const v = parseFloat(el.value); if (!isNaN(v)) { S.cost[key] = v; refreshCost(id); } }; };
-  bind("records", "records"); bind("proxy", "proxy"); bind("workers", "workers"); bind("server", "server"); bind("verifier", "verifier");
-  document.querySelectorAll("[data-n]").forEach((b) => b.onclick = () => { S.cost.records = +b.dataset.n; costPanel(); });
-}
-function refreshCost(focusId) {
-  const el = document.getElementById(focusId), pos = el.selectionStart;
-  costPanel();
-  const again = document.getElementById(focusId); again.focus(); try { again.setSelectionRange(pos, pos); } catch {}
+      </tbody></table></div>`;
 }
 
 document.addEventListener("keydown", (e) => {
