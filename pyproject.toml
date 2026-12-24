@@ -1,0 +1,9 @@
+[project]
+name = "lead-pipeline-playwright"
+version = "1.0.0"
+description = "Playwright lead pipeline: collect, clean, dedupe, find + verify emails, with provenance and cost model."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
