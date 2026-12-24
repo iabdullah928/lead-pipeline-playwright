@@ -1,0 +1,24 @@
+stage,url,error,attempts,recovered,at
+listing,http://127.0.0.1:8099/directory?city=austin&category=dentist&page=3,HTTP 429 (Retry-After 1s),2,True,2026-12-24T08:27:42+00:00
+listing,http://127.0.0.1:8099/directory?city=austin&category=plumber&page=3,HTTP 429 (Retry-After 1s),2,True,2026-12-24T08:27:44+00:00
+listing,http://127.0.0.1:8099/directory?city=austin&category=hvac&page=3,HTTP 429 (Retry-After 1s),2,True,2026-12-24T08:27:47+00:00
+listing,http://127.0.0.1:8099/directory?city=austin&category=accountant&page=3,HTTP 429 (Retry-After 1s),2,True,2026-12-24T08:27:49+00:00
+listing,http://127.0.0.1:8099/directory?city=dallas&category=dentist&page=3,HTTP 429 (Retry-After 1s),2,True,2026-12-24T08:27:52+00:00
+listing,http://127.0.0.1:8099/directory?city=dallas&category=plumber&page=3,HTTP 429 (Retry-After 1s),2,True,2026-12-24T08:27:54+00:00
+listing,http://127.0.0.1:8099/directory?city=dallas&category=hvac&page=3,HTTP 429 (Retry-After 1s),2,True,2026-12-24T08:27:57+00:00
+listing,http://127.0.0.1:8099/directory?city=dallas&category=accountant&page=3,HTTP 429 (Retry-After 1s),2,True,2026-12-24T08:27:59+00:00
+website,http://127.0.0.1:8099/site/smile-dental-studio.test/,HTTP 500,3,False,2026-12-24T08:28:02+00:00
+website,http://127.0.0.1:8099/site/austin-pearl-dental.test/,HTTP 500,3,False,2026-12-24T08:28:02+00:00
+website,http://127.0.0.1:8099/site/trusty-plumbing.test/,HTTP 500,3,False,2026-12-24T08:28:02+00:00
+website,http://127.0.0.1:8099/site/copper-plumbing-services.test/,HTTP 500,3,False,2026-12-24T08:28:02+00:00
+website,http://127.0.0.1:8099/site/austin-frost-comfort-systems.test/,HTTP 500,3,False,2026-12-24T08:28:03+00:00
+website,http://127.0.0.1:8099/site/arctic-air-conditioning-of-austin.test/,HTTP 500,3,False,2026-12-24T08:28:03+00:00
+website,http://127.0.0.1:8099/site/comfort-heating-air-of-austin.test/,HTTP 500,3,False,2026-12-24T08:28:03+00:00
+website,http://127.0.0.1:8099/site/austin-frost-hvac.test/,HTTP 500,3,False,2026-12-24T08:28:03+00:00
+website,http://127.0.0.1:8099/site/nguyen-accounting.test/,HTTP 500,3,False,2026-12-24T08:28:03+00:00
+website,http://127.0.0.1:8099/site/whitfield-bookkeeping.test/,HTTP 500,3,False,2026-12-24T08:28:03+00:00
+website,http://127.0.0.1:8099/site/family-dental-care.test/,HTTP 500,3,False,2026-12-24T08:28:04+00:00
+website,http://127.0.0.1:8099/site/reliable-plumbing-services.test/,HTTP 500,3,False,2026-12-24T08:28:04+00:00
+website,http://127.0.0.1:8099/site/dallas-rapid-plumbing-drain.test/,HTTP 500,3,False,2026-12-24T08:28:04+00:00
+website,http://127.0.0.1:8099/site/comfort-mechanical.test/,HTTP 500,3,False,2026-12-24T08:28:05+00:00
+website,http://127.0.0.1:8099/site/comfort-comfort-systems-of-dallas.test/,HTTP 500,3,False,2026-12-24T08:28:05+00:00

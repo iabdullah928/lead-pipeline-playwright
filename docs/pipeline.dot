@@ -1,0 +1,16 @@
+digraph G {
+  rankdir=LR; pad=0.3; nodesep=0.35; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, color="#c9d1dc", fillcolor="#f7f9fc", margin="0.16,0.10"];
+  edge [fontname="Helvetica", fontsize=10, color="#7b8794", fontcolor="#52606d"];
+  src [label="Directory\n(sources.toml selectors)", fillcolor="#eef6ff", color="#9cc1f0"];
+  col [label="1. Collect (Playwright)\ncookie banner · saved session\npagination · retries/backoff\nimages blocked", fillcolor="#fff7e6", color="#f0c36d"];
+  cln [label="Clean\nemojis · capitals\nLLC/Inc/Ltd · phones → E.164"];
+  dd  [label="Dedupe\nsame domain OR phone\n(before visiting sites)"];
+  en  [label="2. Find emails\nhttpx: home + contact/about\nPlaywright only for JS pages", fillcolor="#fff7e6", color="#f0c36d"];
+  ver [label="3. Verify\nsyntax + MX (cached)\noptional paid verifier"];
+  st  [label="4. Store\nSQLite upsert + CSV\nsource URL + timestamp per field", shape=cylinder];
+  rep [label="run_report.md\nmetrics · failures · cost per 1K/50K/250K"];
+  fl  [label="failures.csv\nrecovered / not recovered", fillcolor="#fdecec", color="#f0a3a3"];
+  src -> col -> cln -> dd -> en -> ver -> st -> rep;
+  col -> fl [style=dashed]; en -> fl [style=dashed];
+}
