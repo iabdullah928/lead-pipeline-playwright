@@ -1,0 +1,47 @@
+# Each section is one directory. Selectors are CSS; "selector@attr" reads an attribute.
+# {city} and {industry} are filled in from the command line.
+
+[demo]
+# Bundled synthetic directory: run `python -m lead_pipeline demo-server` first.
+start_url = "http://127.0.0.1:8099/directory?city={city}&category={industry}&page=1"
+card = ".listing-card"
+website = "a.website@href"
+next = "a.next@href"
+consent_button = "#accept-cookies"
+delay_seconds = 0.2
+retry_base_seconds = 0.5
+website_concurrency = 10
+phone_region = "US"
+domain_from_path = true   # demo websites live at /site/<domain>/
+mx_resolver = "demo"      # .test domains can't resolve; MX answers come from the demo data
+
+[demo.fields]
+name = ".name"
+category = ".category"
+phone = ".phone"
+address = ".address"
+
+# ---------------------------------------------------------------------------
+# Template for a real directory. Before scraping any site:
+#   - read its Terms of Service and robots.txt, and only collect public business info
+#   - keep delay_seconds >= 2 and run small batches
+# Fill the selectors by right-clicking a listing > Inspect in Chrome.
+# ---------------------------------------------------------------------------
+[example_directory]
+start_url = "https://directory.example.org/search?what={industry}&where={city}"
+card = ".result"
+website = "a.website-link@href"
+next = "a[rel=next]@href"
+consent_button = "button#onetrust-accept-btn-handler"
+delay_seconds = 3
+retry_base_seconds = 5
+website_concurrency = 4
+phone_region = "US"
+domain_from_path = false
+mx_resolver = "dns"
+
+[example_directory.fields]
+name = "h2 a"
+category = ".categories"
+phone = ".phone"
+address = ".address"
