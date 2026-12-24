@@ -7,6 +7,8 @@ Collect businesses from a directory by **city + industry**, clean the data, remo
 ## Demo
 ▶️ **Loom:** _add link after recording_
 
+🎬 **Demo video:** [docs/demo.mp4](docs/demo.mp4) · **Case study:** [CASE_STUDY.md](CASE_STUDY.md)
+
 ![Results explorer](docs/explorer.png)
 
 ![Pipeline](docs/pipeline.png)
